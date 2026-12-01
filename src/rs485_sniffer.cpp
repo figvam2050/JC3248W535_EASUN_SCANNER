@@ -3,7 +3,7 @@
 
 RS485Sniffer Sniffer;
 
-const uint32_t RS485Sniffer::_baudRates[] = {9600, 19200, 115200}; // 9600 is standard Deye RS485
+const uint32_t RS485Sniffer::_baudRates[] = {9600, 19200, 115200}; // 9600 is standard Easun RS485
 const size_t RS485Sniffer::_baudRatesCount = sizeof(RS485Sniffer::_baudRates) / sizeof(RS485Sniffer::_baudRates[0]);
 
 uint16_t RS485Sniffer::calculateCRC(const uint8_t* buf, size_t len) {
@@ -48,7 +48,7 @@ void RS485Sniffer::sendBatteryResponse(uint8_t slaveAddr, uint8_t fc, uint16_t s
     txBuf[1] = fc;
     txBuf[2] = byteCount;
 
-    // Deye Modbus RTU telemetry mapping:
+    // Easun Modbus RTU telemetry mapping:
     // Reg 0: Voltage 52.50V (5250)
     // Reg 1: Current 0.0A (0)
     // Reg 2..16: 15/16 Cells voltages (3500 mV each)
@@ -61,9 +61,10 @@ void RS485Sniffer::sendBatteryResponse(uint8_t slaveAddr, uint8_t fc, uint16_t s
         uint16_t regIdx = startReg + r;
         uint16_t val = 0;
 
-        if (regIdx == 0) val = 5250;              // 52.50 V (0.01V)
+        if (regIdx == 0) val = 4950;              // 49.50 V (15S * 3.30V, 0.01V)
         else if (regIdx == 1) val = 0;            // 0.0 A
-        else if (regIdx >= 2 && regIdx <= 17) val = 3300; // 3.300 V per cell (16S LiFePO4)
+        else if (regIdx >= 2 && regIdx <= 16) val = 3300; // 3.300 V per cell (15S Vision LiFePO4)
+        else if (regIdx == 17) val = 0;           // Unused (15S)
         else if (regIdx == 18) val = 25;          // 25 °C PCB
         else if (regIdx == 19) val = 24;          // 24 °C Avg
         else if (regIdx == 20) val = 26;          // 26 °C Max
@@ -147,13 +148,13 @@ void RS485Sniffer::parseFrame(const uint8_t* frame, size_t len, BatteryPack* pac
         inverterInfo.startRegister = startReg;
         inverterInfo.registerCount = regCount;
 
-        // Auto signature identification for Deye ecosystem
+        // Auto signature identification for Easun ecosystem
         if (addr == 0x01 && (startReg == 0x0000 || startReg == 0x0100)) {
-            inverterInfo.detectedSignature = "Deye Hybrid Inverter (BMS Master)";
+            inverterInfo.detectedSignature = "Easun Hybrid Inverter (BMS Master)";
         } else if (addr == 0x01 && startReg == 0x0200) {
-            inverterInfo.detectedSignature = "Deye Microinverter / M-Series";
+            inverterInfo.detectedSignature = "Easun Microinverter / M-Series";
         } else if (addr >= 0x01 && addr <= 0x10) {
-            inverterInfo.detectedSignature = "Deye Modbus Battery / Inverter";
+            inverterInfo.detectedSignature = "Easun Modbus Battery / Inverter";
         } else {
             inverterInfo.detectedSignature = "Modbus RTU Master";
         }
@@ -532,7 +533,7 @@ void RS485Sniffer::updateActiveMaster() {
 
     uint32_t now = millis();
 
-    // Poll Deye batteries 0x01..0x05 (up to 5 packs) at 0x1000 qty=16
+    // Poll Easun batteries 0x01..0x05 (up to 5 packs) at 0x1000 qty=16
     if (now - _lastTxMs >= 250) {
         uint8_t addr = 1 + (_pollSlaveIdx % 5);
         sendModbusQuery(addr, 0x03, 0x1000, 16);

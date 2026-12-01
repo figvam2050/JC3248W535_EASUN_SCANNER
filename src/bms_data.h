@@ -54,7 +54,7 @@ struct InverterQuery {
     uint8_t functionCode = 0;
     uint16_t startRegister = 0;
     uint16_t registerCount = 0;
-    String detectedSignature = "Unknown"; // e.g. "Deye / Pylontech", "Huawei ESM", "Solis", "Growatt"
+    String detectedSignature = "Unknown"; // e.g. "Easun / Pylontech", "Huawei ESM", "Solis", "Growatt"
     
     char lastHex[64] = {0};
 

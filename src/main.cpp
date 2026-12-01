@@ -1229,9 +1229,9 @@ static void build_ui() {
     lv_obj_set_style_text_font(lbl_top_power_src, &lv_font_montserrat_12, 0);
     lv_obj_align(lbl_top_power_src, LV_ALIGN_RIGHT_MID, -2, 0);
 
-    // Right Side: Mode status indicator (Deye Scanner)
+    // Right Side: Mode status indicator (Easun Scanner)
     lbl_top_ip = lv_label_create(top_nav_bar);
-    lv_label_set_text(lbl_top_ip, "DEYE SCAN");
+    lv_label_set_text(lbl_top_ip, "EASUN SCAN");
     lv_obj_set_style_text_color(lbl_top_ip, lv_color_hex(CLR_CYAN), 0);
     lv_obj_set_style_text_font(lbl_top_ip, &lv_font_montserrat_12, 0);
     lv_obj_align(lbl_top_ip, LV_ALIGN_RIGHT_MID, -24, 0);
@@ -2047,11 +2047,11 @@ static void update_ui() {
         lv_label_set_text(lbl_alarm_icon, LV_SYMBOL_REFRESH);
         lv_obj_set_style_text_color(lbl_alarm_icon, lv_color_hex(CLR_AMBER), 0);
 
-        lv_label_set_text(lbl_alarm_title, "SEARCHING DEYE RS485 BUS...");
+        lv_label_set_text(lbl_alarm_title, "SEARCHING EASUN RS485 BUS...");
         lv_obj_set_style_text_color(lbl_alarm_title, lv_color_hex(CLR_AMBER), 0);
 
         char detailBuf[64];
-        snprintf(detailBuf, sizeof(detailBuf), "Deye Modbus RTU [%u bps, PIN 7/8]", (unsigned int)Sniffer.getCurrentBaud());
+        snprintf(detailBuf, sizeof(detailBuf), "Easun Modbus RTU [%u bps, PIN 7/8]", (unsigned int)Sniffer.getCurrentBaud());
         lv_label_set_text(lbl_alarm_details, detailBuf);
     }
 
@@ -2512,7 +2512,7 @@ void setup() {
 }
 
 // ============================================================================
-// DEYE 2-BUTTON TEST WIZARD (CAN SCAN -> RS485 SCAN -> ДЯКУЮ!)
+// EASUN 2-BUTTON TEST WIZARD (CAN SCAN -> RS485 SCAN -> ДЯКУЮ!)
 // ============================================================================
 enum WizardState {
     WIZ_HOME = 0,
@@ -2608,14 +2608,14 @@ static void wizard_start_mode(WizardMode mode) {
     s_wizStateStartMs = millis();
 
     if (mode == WIZ_MODE_CAN) {
-        Logger.startNamedRawLog("can_scan");
-        CanBus.begin();
-        lv_label_set_text(s_wizTitleLbl, "CAN SCAN: Phase 1 (Grid ON)");
+        Sniffer.enableEmulation = false;
+        Logger.startNamedRawLog("rs485_listen");
+        lv_label_set_text(s_wizTitleLbl, "RS485 LISTEN (2m)");
         if (s_wizStopBtn) lv_obj_add_flag(s_wizStopBtn, LV_OBJ_FLAG_HIDDEN);
     } else if (mode == WIZ_MODE_RS485) {
-        Logger.startNamedRawLog("rs485_scan");
-        Sniffer.startActiveMaster();
-        lv_label_set_text(s_wizTitleLbl, "RS485 SCAN: Phase 1 (Grid ON)");
+        Sniffer.enableEmulation = true;
+        Logger.startNamedRawLog("rs485_emu");
+        lv_label_set_text(s_wizTitleLbl, "RS485 EMULATE 15S (2m)");
         if (s_wizStopBtn) lv_obj_add_flag(s_wizStopBtn, LV_OBJ_FLAG_HIDDEN);
     } else if (mode == WIZ_MODE_LONG_CAN) {
         s_wizState = WIZ_LONG_CAN;
@@ -2671,7 +2671,7 @@ void wizard_init_ui() {
     lv_obj_set_style_border_width(s_wizHomePanel, 0, 0);
 
     lv_obj_t* hdr = lv_label_create(s_wizHomePanel);
-    lv_label_set_text(hdr, "DEYE SCANNER");
+    lv_label_set_text(hdr, "EASUN SCANNER");
     lv_obj_set_style_text_color(hdr, lv_color_hex(0x94A3B8), 0);
     lv_obj_set_style_text_font(hdr, &lv_font_montserrat_14, 0);
     lv_obj_align(hdr, LV_ALIGN_TOP_MID, 0, 16);
@@ -2705,7 +2705,7 @@ void wizard_init_ui() {
     lv_obj_set_style_radius(btnCan, 14, 0);
     lv_obj_add_event_cb(btnCan, on_can_scan_btn, LV_EVENT_CLICKED, nullptr);
     lv_obj_t* lblCan = lv_label_create(btnCan);
-    lv_label_set_text(lblCan, "CAN SCAN");
+    lv_label_set_text(lblCan, "RS485 LISTEN (2m)");
     lv_obj_set_style_text_font(lblCan, &lv_font_montserrat_24, 0);
     lv_obj_center(lblCan);
 
@@ -2716,7 +2716,7 @@ void wizard_init_ui() {
     lv_obj_set_style_radius(btn485, 14, 0);
     lv_obj_add_event_cb(btn485, on_rs485_scan_btn, LV_EVENT_CLICKED, nullptr);
     lv_obj_t* lbl485 = lv_label_create(btn485);
-    lv_label_set_text(lbl485, "RS485 SCAN");
+    lv_label_set_text(lbl485, "RS485 EMULATE (2m)");
     lv_obj_set_style_text_font(lbl485, &lv_font_montserrat_24, 0);
     lv_obj_center(lbl485);
 
@@ -2830,10 +2830,8 @@ static void wizard_tick() {
     // Keep screen awake during active test
     s_last_touch_time = millis();
 
-    if (s_wizMode == WIZ_MODE_CAN || s_wizMode == WIZ_MODE_LONG_CAN) {
+    if (s_wizMode == WIZ_MODE_LONG_CAN) {
         CanBus.update();
-    } else if (s_wizMode == WIZ_MODE_RS485) {
-        Sniffer.updateActiveMaster();
     }
 
     uint32_t elapsed = millis() - s_wizStateStartMs;
@@ -2847,12 +2845,12 @@ static void wizard_tick() {
 
     switch (s_wizState) {
         case WIZ_PHASE1_NORMAL:
-            dur = DUR_PHASE1_MS;
+            dur = 120000; // 2 minutes
             if (elapsed >= dur) {
-                s_wizState = WIZ_FLASH1_OFF_GRID;
-                s_wizStateStartMs = millis();
-                lv_label_set_text(s_wizFlashLbl, "VYMKNIY MEREZHU!\n(TURN OFF GRID)");
-                wizard_show_panel(s_wizFlashPanel);
+                Logger.setRawLogging(false);
+                Sniffer.enableEmulation = false;
+                s_wizState = WIZ_HOME;
+                wizard_show_panel(s_wizHomePanel);
                 return;
             }
             break;
