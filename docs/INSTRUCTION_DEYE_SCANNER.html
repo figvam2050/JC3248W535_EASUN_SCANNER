@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Інструкція зі сканування Deye (CAN + RS485)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 9mm 12mm;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1a1a1a;
+    line-height: 1.3;
+    font-size: 9.2pt;
+    margin: 0;
+  }
+  h1 {
+    font-size: 14pt;
+    color: #0b4f6c;
+    border-bottom: 2px solid #0b4f6c;
+    padding-bottom: 3px;
+    margin: 0 0 6px 0;
+  }
+  h2 {
+    font-size: 10.5pt;
+    color: #0b4f6c;
+    margin: 8px 0 3px 0;
+  }
+  .box {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 5px 10px;
+    margin: 4px 0 6px 0;
+    background: #f8fafc;
+  }
+  .green-alert {
+    border-left: 4px solid #16a34a;
+    background: #f0fdf4;
+    padding: 4px 8px;
+    margin: 3px 0;
+    font-weight: 500;
+  }
+  .warn-alert {
+    border-left: 4px solid #d97706;
+    background: #fffbeb;
+    padding: 5px 9px;
+    margin: 6px 0;
+  }
+  ol, ul {
+    margin: 2px 0 4px 0;
+    padding-left: 18px;
+  }
+  li {
+    margin-bottom: 2px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+    font-size: 8.5pt;
+    border: 1px solid #334155;
+    background: #e2e8f0;
+  }
+  .footer {
+    margin-top: 8px;
+    font-size: 8.5pt;
+    color: #475569;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Інструкція користувача: Сканер Deye (CAN + RS485)</h1>
+
+<div class="box">
+  <strong>Мета тесту:</strong> послідовно записати два лог-файли на карту пам'яті — спочатку по шині <strong>CAN</strong>, потім по <strong>RS485</strong>, з вимкненням та увімкненням зовнішньої мережі (220В).
+</div>
+
+<h2>1. Підготовка</h2>
+<ol>
+  <li><strong>Спочатку підключіть дроти</strong> приладу до шини <strong>CAN</strong> між інвертором та акумулятором Deye.</li>
+  <li>Після підключення кабелів <strong>увімкніть живлення приладу</strong> (USB-C).</li>
+  <li>Переконайтеся, що на екрані з'явилися дві великі кнопки: <span class="btn">CAN SCAN</span> та <span class="btn">RS485 SCAN</span>.</li>
+</ol>
+
+<h2>2. Етап 1 — Сканування CAN-шини (<span class="btn">CAN SCAN</span>)</h2>
+<ol>
+  <li>Натисніть на екрані кнопку <span class="btn">CAN SCAN</span>.</li>
+  <li><strong>0 – 2 хвилини:</strong> нічого не чіпайте. Йде запис штатної роботи інвертора та батареї.</li>
+  <li><div class="green-alert">ЗЕЛЕНИЙ ЕКРАН (Сигнал №1): Екран заллється зеленим — <strong>ВИМКНІТЬ зовнішню мережу</strong> (автомат 220В).</div></li>
+  <li><strong>2 – 4 хвилини:</strong> нічого не чіпайте. Йде запис роботи від акумуляторів.</li>
+  <li><div class="green-alert">ЗЕЛЕНИЙ ЕКРАН (Сигнал №2): Екран знову заллється зеленим — <strong>УВІМКНІТЬ зовнішню мережу</strong> назад.</div></li>
+  <li><strong>4 – 11 хвилин:</strong> нічого не чіпайте! Інвертор ~3 хв «думає», вмикає реле та заряджає акумулятори.</li>
+  <li>Після завершення екран востаннє блимне зеленим і повернеться до двох кнопок (<span class="btn">CAN SCAN</span> / <span class="btn">RS485 SCAN</span>). Файл <code>can_scan_XX.log</code> збережено.</li>
+</ol>
+
+<h2>3. Етап 2 — Сканування RS485 (<span class="btn">RS485 SCAN</span>)</h2>
+<ol>
+  <li>Перепідключіть кабель приладу до лінії <strong>RS485</strong> акумулятора Deye.</li>
+  <li>Натисніть на екрані кнопку <span class="btn">RS485 SCAN</span>.</li>
+  <li><strong>0 – 2 хвилини:</strong> нічого не чіпайте. Йде запис штатної роботи та опитування батареї.</li>
+  <li><div class="green-alert">ЗЕЛЕНИЙ ЕКРАН (Сигнал №1): Екран заллється зеленим — <strong>ВИМКНІТЬ зовнішню мережу</strong> (автомат 220В).</div></li>
+  <li><strong>2 – 4 хвилини:</strong> нічого не чіпайте. Йде запис роботи від акумуляторів.</li>
+  <li><div class="green-alert">ЗЕЛЕНИЙ ЕКРАН (Сигнал №2): Екран знову заллється зеленим — <strong>УВІМКНІТЬ зовнішню мережу</strong> назад.</div></li>
+  <li><strong>4 – 11 хвилин:</strong> нічого не чіпайте! Інвертор ~3 хв «думає», вмикає реле та заряджає акумулятори.</li>
+  <li>Після завершення екран востаннє блимне зеленим і повернеться до початкового екрану. Файл <code>rs485_scan_XX.log</code> збережено.</li>
+</ol>
+
+<div class="warn-alert">
+  <strong>Важливо під час RS485:</strong> прилад сам опитує акумулятор, але CAN-зв'язок інвертора не переривається. Усе записується автоматично.
+</div>
+
+<h2>4. Етап 3 — Довгий нічний запис CAN (<span class="btn">LONG CAN LOG (NIGHT)</span>)</h2>
+<ol>
+  <li>Натисніть нижню кнопку <span class="btn">LONG CAN LOG (NIGHT)</span> (наприклад, на ніч).</li>
+  <li>Прилад писатиме лог <code>can_long_XX.log</code> безперервно, доки ви не натиснете червону кнопку <span class="btn">STOP LOG</span> (наприклад, зранку).</li>
+  <li>Після натискання <span class="btn">STOP LOG</span> на екрані з'явиться напис <strong>«ДЯКУЮ!»</strong>.</li>
+  <li>Усі три файли (<code>can_scan_XX.log</code>, <code>rs485_scan_XX.log</code>, <code>can_long_XX.log</code>) збережені на SD-карті. Можна вимикати прилад і від'єднувати кабелі.</li>
+</ol>
+
+<div class="footer">
+  Не виймайте SD-карту під час запису — дочекайтеся фінального екрану «ДЯКУЮ!».
+</div>
+
+</body>
+</html>

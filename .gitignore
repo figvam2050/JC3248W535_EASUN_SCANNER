@@ -1,0 +1,40 @@
+# PlatformIO
+.pio
+.pioenvs
+.piolibdeps
+
+# IDE and Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# macOS / OS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+.venv/
+env/
+
+# Large SD Card dump (music, videos, full assets >280MB)
+sd_backup/
+
+# Logs directory (recorded from device or web sessions)
+logs/
+*.csv
+
+# Backup binaries (don't track large firmware dumps in git)
+backup/
+*.bin
+*.hex
+*.elf
+compile_commands.json
+.cache/
