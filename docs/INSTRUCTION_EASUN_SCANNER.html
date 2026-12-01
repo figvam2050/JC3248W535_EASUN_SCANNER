@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<title>Інструкція зі сканування Deye (CAN + RS485)</title>
+<title>Інструкція зі сканування EASUN ISolar-SMG-III-6.2KW (CAN + RS485)</title>
 <style>
   @page {
     size: A4;
@@ -74,15 +74,22 @@
 </head>
 <body>
 
-<h1>Інструкція користувача: Сканер Deye (CAN + RS485)</h1>
+<h1>Інструкція користувача: Сканер EASUN ISolar-SMG-III-6.2KW (CAN + RS485)</h1>
 
 <div class="box">
   <strong>Мета тесту:</strong> послідовно записати два лог-файли на карту пам'яті — спочатку по шині <strong>CAN</strong>, потім по <strong>RS485</strong>, з вимкненням та увімкненням зовнішньої мережі (220В).
 </div>
 
-<h2>1. Підготовка</h2>
+<h2>1. Підготовка та налаштування інвертора (протокол Pylon)</h2>
 <ol>
-  <li><strong>Спочатку підключіть дроти</strong> приладу до шини <strong>CAN</strong> між інвертором та акумулятором Deye.</li>
+  <li><strong>Налаштуйте інвертор EASUN ISolar-SMG-III-6.2KW на протокол PYLON US2000:</strong>
+    <ul>
+      <li>У меню налаштувань інвертора в <strong>Program 05 (Battery type)</strong> оберіть значення <code>Li2</code> (підтримка протоколу <strong>PYLON US2000</strong>).</li>
+      <li>Підключіть кабель зв'язку до порту <strong>RS485 (BMS)</strong> інвертора (розпіновка: <code>PIN1 / PIN8 = RS485-B</code>, <code>PIN2 / PIN7 = RS485-A</code>).</li>
+      <li>Переконайтеся, що зв'язок з BMS встановлено (на екрані інвертора відображається іконка батареї без помилки, доступні програми 41–45).</li>
+    </ul>
+  </li>
+  <li><strong>Спочатку підключіть дроти</strong> сканера до шини <strong>CAN</strong> / <strong>RS485</strong> між інвертором та акумулятором.</li>
   <li>Після підключення кабелів <strong>увімкніть живлення приладу</strong> (USB-C).</li>
   <li>Переконайтеся, що на екрані з'явилися дві великі кнопки: <span class="btn">CAN SCAN</span> та <span class="btn">RS485 SCAN</span>.</li>
 </ol>
@@ -100,7 +107,7 @@
 
 <h2>3. Етап 2 — Сканування RS485 (<span class="btn">RS485 SCAN</span>)</h2>
 <ol>
-  <li>Перепідключіть кабель приладу до лінії <strong>RS485</strong> акумулятора Deye.</li>
+  <li>Перепідключіть кабель приладу до лінії <strong>RS485</strong> акумулятора / інвертора EASUN.</li>
   <li>Натисніть на екрані кнопку <span class="btn">RS485 SCAN</span>.</li>
   <li><strong>0 – 2 хвилини:</strong> нічого не чіпайте. Йде запис штатної роботи та опитування батареї.</li>
   <li><div class="green-alert">ЗЕЛЕНИЙ ЕКРАН (Сигнал №1): Екран заллється зеленим — <strong>ВИМКНІТЬ зовнішню мережу</strong> (автомат 220В).</div></li>
