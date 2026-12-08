@@ -70,7 +70,7 @@
 | **11. Huawei (SUN2000 / ESM)** | **Pin 1** | **Pin 2** | Pin 3 | Адреси 0xD6 / 0xD7 (Huawei ESM) |
 | **12. Sofar Solar (HYD / ME3000)** | **Pin 1** | **Pin 2** | Pin 3 | Регістри 0x0200..0x0210 |
 | **13. PowMr / Anenji (All-in-One)** | **Pin 1** (або Pin 3)| **Pin 2** (або Pin 5)| Pin 8 | Клони Voltronic/SRNE |
-| **14. Easun Power (iSolar / SMX)** | **Pin 1** (або Pin 3)| **Pin 2** (або Pin 5)| Pin 8 | Pylontech Modbus RTU |
+| **14. Datouboss Power (iSolar / SMX)** | **Pin 1** (або Pin 3)| **Pin 2** (або Pin 5)| Pin 8 | Pylontech Modbus RTU |
 | **15. Axioma Energy (ISMPPT / BF)** | **Pin 3** | **Pin 5** | Pin 8 | Voltronic / Pylontech сумісний |
 
 ```

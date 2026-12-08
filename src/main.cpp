@@ -1229,9 +1229,9 @@ static void build_ui() {
     lv_obj_set_style_text_font(lbl_top_power_src, &lv_font_montserrat_12, 0);
     lv_obj_align(lbl_top_power_src, LV_ALIGN_RIGHT_MID, -2, 0);
 
-    // Right Side: Mode status indicator (Easun Scanner)
+    // Right Side: Mode status indicator (Datouboss Scanner)
     lbl_top_ip = lv_label_create(top_nav_bar);
-    lv_label_set_text(lbl_top_ip, "EASUN SCAN");
+    lv_label_set_text(lbl_top_ip, "DATOUBOSS SCAN");
     lv_obj_set_style_text_color(lbl_top_ip, lv_color_hex(CLR_CYAN), 0);
     lv_obj_set_style_text_font(lbl_top_ip, &lv_font_montserrat_12, 0);
     lv_obj_align(lbl_top_ip, LV_ALIGN_RIGHT_MID, -24, 0);
@@ -2047,11 +2047,11 @@ static void update_ui() {
         lv_label_set_text(lbl_alarm_icon, LV_SYMBOL_REFRESH);
         lv_obj_set_style_text_color(lbl_alarm_icon, lv_color_hex(CLR_AMBER), 0);
 
-        lv_label_set_text(lbl_alarm_title, "SEARCHING EASUN RS485 BUS...");
+        lv_label_set_text(lbl_alarm_title, "SEARCHING DATOUBOSS RS485 BUS...");
         lv_obj_set_style_text_color(lbl_alarm_title, lv_color_hex(CLR_AMBER), 0);
 
         char detailBuf[64];
-        snprintf(detailBuf, sizeof(detailBuf), "Easun Modbus RTU [%u bps, PIN 7/8]", (unsigned int)Sniffer.getCurrentBaud());
+        snprintf(detailBuf, sizeof(detailBuf), "Datouboss Modbus RTU [%u bps, PIN 7/8]", (unsigned int)Sniffer.getCurrentBaud());
         lv_label_set_text(lbl_alarm_details, detailBuf);
     }
 
@@ -2512,7 +2512,7 @@ void setup() {
 }
 
 // ============================================================================
-// EASUN 2-BUTTON TEST WIZARD (CAN SCAN -> RS485 SCAN -> ДЯКУЮ!)
+// DATOUBOSS 2-BUTTON TEST WIZARD (CAN SCAN -> RS485 SCAN -> ДЯКУЮ!)
 // ============================================================================
 enum WizardState {
     WIZ_HOME = 0,
@@ -2671,7 +2671,7 @@ void wizard_init_ui() {
     lv_obj_set_style_border_width(s_wizHomePanel, 0, 0);
 
     lv_obj_t* hdr = lv_label_create(s_wizHomePanel);
-    lv_label_set_text(hdr, "EASUN SCANNER");
+    lv_label_set_text(hdr, "DATOUBOSS SCANNER");
     lv_obj_set_style_text_color(hdr, lv_color_hex(0x94A3B8), 0);
     lv_obj_set_style_text_font(hdr, &lv_font_montserrat_14, 0);
     lv_obj_align(hdr, LV_ALIGN_TOP_MID, 0, 16);
