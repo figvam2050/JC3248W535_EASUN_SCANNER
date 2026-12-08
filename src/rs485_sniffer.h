@@ -16,7 +16,8 @@ public:
     void updateDemo(BatteryPack* packs, SemaphoreHandle_t mutex);
 
     InverterQuery inverterInfo;
-    bool enableEmulation = false; // Strictly Read-Only passive scanner for Easun
+    bool enableEmulation = false;    // Passive listen by default
+    uint8_t emulationProtocol = 0;   // 0 = Generic Modbus (0..25), 1 = Growatt ESS (1..40)
 
     // Scanner / Diagnostic Info
     uint32_t getCurrentBaud() const { return _baudRates[_baudIdx]; }

@@ -61,19 +61,59 @@ void RS485Sniffer::sendBatteryResponse(uint8_t slaveAddr, uint8_t fc, uint16_t s
         uint16_t regIdx = startReg + r;
         uint16_t val = 0;
 
-        if (regIdx == 0) val = 4950;              // 49.50 V (15S * 3.30V, 0.01V)
-        else if (regIdx == 1) val = 0;            // 0.0 A
-        else if (regIdx >= 2 && regIdx <= 16) val = 3300; // 3.300 V per cell (15S Vision LiFePO4)
-        else if (regIdx == 17) val = 0;           // Unused (15S)
-        else if (regIdx == 18) val = 25;          // 25 °C PCB
-        else if (regIdx == 19) val = 24;          // 24 °C Avg
-        else if (regIdx == 20) val = 26;          // 26 °C Max
-        else if (regIdx == 21) val = 100;         // 100 Ah remaining
-        else if (regIdx == 22) val = 100;         // 100 Ah total capacity
-        else if (regIdx == 23) val = 100;         // 100% SOH
-        else if (regIdx == 24) val = 85;          // 85% SOC
-        else if (regIdx == 25) val = 0x0001;      // Status Normal / Charge
-        else val = 0;
+        if (emulationProtocol == 1) {
+            // Growatt ESS RS485 BMS protocol (40 registers: 0x0001..0x0028) for 15S LiFePO4 (100Ah)
+            switch (regIdx) {
+                case 1:  val = 0x0100; break; // MCU FW Version 1.0
+                case 2:  val = 0x0100; break; // MCU HW Version 1.0
+                case 3:  val = 0x0001; break; // Battery Type: 1 = LiFePO4
+                case 4:  val = 0x0100; break; // Protocol Version 1.0
+                case 5:  val = 0x2026; break; // Year
+                case 7:  val = 0x0910; break; // Month/Day
+                case 13: val = 0x0001; break; // BMS Manufacturer ID
+                case 14: val = 0x0001; break; // PACK Manufacturer & Version
+                case 15: val = 10000;  break; // Using Capacity: 100.00 Ah (10mAh)
+                case 16: val = 0;      break; // Gauge IC Current: 0.00 A (10mA)
+                case 19: val = 0x0003; break; // Status: Bit 0=Charge OK, Bit 1=Discharge OK
+                case 20: val = 0x0000; break; // Error code: 0 = Normal
+                case 21: val = 85;     break; // SOC: 85%
+                case 22: val = 4950;   break; // Voltage: 49.50 V (10mV, 15S * 3.30V)
+                case 23: val = 0;      break; // Current: 0.00 A (10mA)
+                case 24: val = 25;     break; // Temp: 25 degC
+                case 25: val = 5000;   break; // Max Charge Current: 50.00 A (10mA)
+                case 26: val = 8500;   break; // Remaining Capacity: 85.00 Ah (10mAh)
+                case 27: val = 10000;  break; // Full Capacity: 100.00 Ah (10mAh)
+                case 28: val = 0x0100; break; // YW/FW Version
+                case 29: val = 10;     break; // Delta Cell Voltage: 10 mV
+                case 30: val = 50;     break; // Cycles
+                case 31: val = 0x0001; break; // Battery ID / Pack Online
+                case 32: val = 100;    break; // SOH: 100%
+                case 33: val = 5325;   break; // CV Voltage Limit: 53.25 V (10mV, 15S LiFePO4)
+                case 34: val = 0x0000; break; // Warning: 0
+                case 35: val = 5000;   break; // Max Discharge Current: 50.00 A (10mA)
+                case 36: val = 0x0000; break; // Extended Error: 0
+                case 37: val = 3310;   break; // Max Cell Voltage: 3310 mV
+                case 38: val = 3300;   break; // Min Cell Voltage: 3300 mV
+                case 39: val = 1;      break; // Max Cell Index
+                case 40: val = 15;     break; // Min Cell Index (15S)
+                default: val = 0x0000; break;
+            }
+        } else {
+            // Generic Modbus RTU BMS map (0..25) for 15S LiFePO4
+            if (regIdx == 0) val = 4950;              // 49.50 V (15S * 3.30V, 0.01V)
+            else if (regIdx == 1) val = 0;            // 0.0 A
+            else if (regIdx >= 2 && regIdx <= 16) val = 3300; // 3.300 V per cell (15S Vision LiFePO4)
+            else if (regIdx == 17) val = 0;           // Unused (15S)
+            else if (regIdx == 18) val = 25;          // 25 °C PCB
+            else if (regIdx == 19) val = 24;          // 24 °C Avg
+            else if (regIdx == 20) val = 26;          // 26 °C Max
+            else if (regIdx == 21) val = 100;         // 100 Ah remaining
+            else if (regIdx == 22) val = 100;         // 100 Ah total capacity
+            else if (regIdx == 23) val = 100;         // 100% SOH
+            else if (regIdx == 24) val = 85;          // 85% SOC
+            else if (regIdx == 25) val = 0x0001;      // Status Normal / Charge
+            else val = 0;
+        }
 
         txBuf[3 + r * 2] = (val >> 8) & 0xFF;
         txBuf[3 + r * 2 + 1] = val & 0xFF;

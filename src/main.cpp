@@ -2609,21 +2609,22 @@ static void wizard_start_mode(WizardMode mode) {
 
     if (mode == WIZ_MODE_CAN) {
         Sniffer.enableEmulation = false;
+        Sniffer.emulationProtocol = 0;
         Logger.startNamedRawLog("rs485_listen");
         lv_label_set_text(s_wizTitleLbl, "RS485 LISTEN (2m)");
         if (s_wizStopBtn) lv_obj_add_flag(s_wizStopBtn, LV_OBJ_FLAG_HIDDEN);
     } else if (mode == WIZ_MODE_RS485) {
         Sniffer.enableEmulation = true;
+        Sniffer.emulationProtocol = 0;
         Logger.startNamedRawLog("rs485_emu");
-        lv_label_set_text(s_wizTitleLbl, "RS485 EMULATE 15S (2m)");
+        lv_label_set_text(s_wizTitleLbl, "RS485 EMU MODBUS (2m)");
         if (s_wizStopBtn) lv_obj_add_flag(s_wizStopBtn, LV_OBJ_FLAG_HIDDEN);
     } else if (mode == WIZ_MODE_LONG_CAN) {
-        s_wizState = WIZ_LONG_CAN;
-        s_nightAlarmLogActive = true;
-        Logger.startNamedRawLog("can_night");
-        CanBus.begin();
-        lv_label_set_text(s_wizTitleLbl, "LONG CAN LOG (Running)");
-        if (s_wizStopBtn) lv_obj_clear_flag(s_wizStopBtn, LV_OBJ_FLAG_HIDDEN);
+        Sniffer.enableEmulation = true;
+        Sniffer.emulationProtocol = 1;
+        Logger.startNamedRawLog("rs485_growatt");
+        lv_label_set_text(s_wizTitleLbl, "RS485 EMU GROWATT (2m)");
+        if (s_wizStopBtn) lv_obj_add_flag(s_wizStopBtn, LV_OBJ_FLAG_HIDDEN);
     }
     wizard_show_panel(s_wizRunPanel);
 }
@@ -2716,8 +2717,9 @@ void wizard_init_ui() {
     lv_obj_set_style_radius(btn485, 14, 0);
     lv_obj_add_event_cb(btn485, on_rs485_scan_btn, LV_EVENT_CLICKED, nullptr);
     lv_obj_t* lbl485 = lv_label_create(btn485);
-    lv_label_set_text(lbl485, "RS485 EMULATE (2m)");
-    lv_obj_set_style_text_font(lbl485, &lv_font_montserrat_24, 0);
+    lv_label_set_text(lbl485, "RS485 EMU MODBUS\n(2m)");
+    lv_obj_set_style_text_align(lbl485, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_style_text_font(lbl485, &lv_font_montserrat_20, 0);
     lv_obj_center(lbl485);
 
     lv_obj_t* btnLong = lv_btn_create(s_wizHomePanel);
@@ -2727,7 +2729,7 @@ void wizard_init_ui() {
     lv_obj_set_style_radius(btnLong, 14, 0);
     lv_obj_add_event_cb(btnLong, on_long_can_btn, LV_EVENT_CLICKED, nullptr);
     lv_obj_t* lblLong = lv_label_create(btnLong);
-    lv_label_set_text(lblLong, "LONG CAN LOG\n(NIGHT)");
+    lv_label_set_text(lblLong, "RS485 EMU GROWATT\n(2m)");
     lv_obj_set_style_text_align(lblLong, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_set_style_text_font(lblLong, &lv_font_montserrat_20, 0);
     lv_obj_center(lblLong);

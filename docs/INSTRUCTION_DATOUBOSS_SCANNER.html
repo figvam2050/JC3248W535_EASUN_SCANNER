@@ -77,7 +77,7 @@
 <h1>Інструкція користувача: Сканер DATOUBOSS DT4862 (RS485)</h1>
 
 <div class="box">
-  <strong>Мета тесту:</strong> послідовно записати два лог-файли по шині <strong>RS485</strong> на карту пам'яті — спочатку пасивне прослуховування запитів інвертора (2 хв), потім емуляцію батареї Vision 15S (2 хв).
+  <strong>Мета тесту:</strong> послідовно записати три 2-хвилинні лог-файли по шині <strong>RS485</strong> на карту пам'яті — пасивне прослуховування запитів інвертора, емуляцію загального Modbus BMS та емуляцію Growatt ESS BMS.
 </div>
 
 <h2>1. Підготовка та налаштування інвертора DATOUBOSS DT4862</h2>
@@ -91,7 +91,7 @@
   </li>
   <li><strong>Підключіть дроти</strong> сканера до порту <strong>BMS/RS485</strong> інвертора.</li>
   <li>Після підключення кабелів <strong>увімкніть живлення приладу</strong> (USB-C).</li>
-  <li>Переконайтеся, що на екрані з'явилися дві великі кнопки: <span class="btn">RS485 LISTEN (2m)</span> та <span class="btn">RS485 EMULATE (2m)</span>.</li>
+  <li>Переконайтеся, що на екрані з'явилися три великі кнопки: <span class="btn">RS485 LISTEN (2m)</span>, <span class="btn">RS485 EMU MODBUS (2m)</span> та <span class="btn">RS485 EMU GROWATT (2m)</span>.</li>
 </ol>
 
 <h2>2. Етап 1 — Пасивне прослуховування (<span class="btn">RS485 LISTEN (2m)</span>)</h2>
@@ -102,12 +102,19 @@
   <li><em>Опційно:</em> якщо хочете перевірити інші протоколи інвертора, змініть <strong>Program 42 (<code>bPO</code>)</strong> на <code>1</code> (потім <code>2</code>) і повторіть <span class="btn">RS485 LISTEN (2m)</span> — кожен запуск створить окремий файл (<code>rs485_listen_02.log</code>, <code>03.log</code>…).</li>
 </ol>
 
-<h2>3. Етап 2 — Емуляція батареї Vision 15S (<span class="btn">RS485 EMULATE (2m)</span>)</h2>
+<h2>3. Етап 2 — Емуляція загального Modbus BMS (<span class="btn">RS485 EMU MODBUS (2m)</span>)</h2>
 <ol>
-  <li>Поверніть <strong>Program 42</strong> на потрібний номер (наприклад, <code>0</code>) та натисніть на екрані кнопку <span class="btn">RS485 EMULATE (2m)</span>.</li>
-  <li><strong>0 – 2 хвилини:</strong> сканер приймає запити інвертора та відповідає телеметрією одного акумулятора Vision 15S (напруга, струм, SOC, ємність, температура, ліміти заряду).</li>
-  <li>Зверніть увагу на екран інвертора: при успішному зв'язку з'явиться іконка <code>Li</code>, температура та SOC (код <code>61</code> означає відсутність зв'язку з BMS).</li>
+  <li>Натисніть на екрані другу кнопку <span class="btn">RS485 EMU MODBUS (2m)</span>.</li>
+  <li><strong>0 – 2 хвилини:</strong> сканер приймає запити інвертора та відповідає загальною картою Modbus RTU (регістри <code>0..25</code>: 49.50 В, 15 комірок по 3.30 В, 25 °C, SOC 85%, 100 Ah).</li>
   <li>Після завершення 2 хвилин файл <code>rs485_emu_01.log</code> автоматично закриється, і екран повернеться до початкового меню.</li>
+</ol>
+
+<h2>4. Етап 3 — Емуляція Growatt ESS BMS (<span class="btn">RS485 EMU GROWATT (2m)</span>)</h2>
+<ol>
+  <li>Натисніть на екрані третю кнопку <span class="btn">RS485 EMU GROWATT (2m)</span>.</li>
+  <li><strong>0 – 2 хвилини:</strong> сканер відповідає на запити інвертора картою <strong>Growatt ESS</strong> (40 регістрів <code>0x0001..0x0028</code>: 49.50 В, CV 53.25 В, 50 А, 25 °C, SOC 85%, 100 Ah, статус Charge/Discharge OK).</li>
+  <li>Зверніть увагу на екран інвертора: при успішному зв'язку з'явиться іконка <code>Li</code>, температура та SOC (код <code>61</code> означає відсутність зв'язку з BMS).</li>
+  <li>Після завершення 2 хвилин файл <code>rs485_growatt_01.log</code> автоматично закриється, і екран повернеться до початкового меню.</li>
 </ol>
 
 <div class="warn-alert">
