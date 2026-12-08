@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<title>Інструкція зі сканування EASUN ISolar-SMG-III-6.2KW (CAN + RS485)</title>
+<title>Інструкція зі сканування DATOUBOSS DT4862 (RS485)</title>
 <style>
   @page {
     size: A4;
@@ -74,7 +74,7 @@
 </head>
 <body>
 
-<h1>Інструкція користувача: Сканер EASUN ISolar-SMG-III-6.2KW (CAN + RS485)</h1>
+<h1>Інструкція користувача: Сканер DATOUBOSS DT4862 (RS485)</h1>
 
 <div class="box">
   <strong>Мета тесту:</strong> послідовно записати два лог-файли по шині <strong>RS485</strong> на карту пам'яті — спочатку пасивне прослуховування запитів інвертора (2 хв), потім емуляцію батареї Vision 15S (2 хв).
@@ -82,7 +82,7 @@
 
 <h2>1. Підготовка та налаштування інвертора (протокол Pylon)</h2>
 <ol>
-  <li><strong>Налаштуйте інвертор EASUN ISolar-SMG-III-6.2KW на протокол PYLON US2000:</strong>
+  <li><strong>Налаштуйте інвертор DATOUBOSS DT4862 (6200W) на протокол PYLON US2000:</strong>
     <ul>
       <li>У меню налаштувань інвертора в <strong>Program 05 (Battery type)</strong> оберіть значення <code>Li2</code> (підтримка протоколу <strong>PYLON US2000</strong>).</li>
       <li>Підключіть кабель зв'язку до порту <strong>RS485 (BMS)</strong> інвертора (розпіновка: <code>PIN1 / PIN8 = RS485-B</code>, <code>PIN2 / PIN7 = RS485-A</code>).</li>
