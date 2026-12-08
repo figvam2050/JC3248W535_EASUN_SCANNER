@@ -29,7 +29,7 @@ public:
     void setBaudRate(uint32_t baud);
     void sendBatteryResponse(uint8_t slaveAddr, uint8_t fc, uint16_t startReg, uint16_t regCount);
 
-    // Active Master Polling Mode (for Easun RS485 scan)
+    // Active Master Polling Mode (for Datouboss RS485 scan)
     void startActiveMaster();
     void stopActiveMaster();
     void updateActiveMaster();

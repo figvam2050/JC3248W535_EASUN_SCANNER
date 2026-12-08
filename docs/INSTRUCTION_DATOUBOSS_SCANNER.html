@@ -118,19 +118,11 @@
 </ol>
 
 <div class="warn-alert">
-  <strong>Важливо:</strong> обидва тести працюють по <strong>RS485</strong> без перепідключення кабелю. Усі логи автоматично зберігаються на SD-карту.
+  <strong>Важливо:</strong> усі три тести працюють по <strong>RS485</strong> без перепідключення кабелю. Усі файли (<code>rs485_listen_XX.log</code>, <code>rs485_emu_XX.log</code>, <code>rs485_growatt_XX.log</code>) автоматично зберігаються на SD-карту. Після повернення в головне меню можна вимикати прилад і від'єднувати кабелі.
 </div>
 
-<h2>4. Етап 3 — Довгий нічний запис CAN (<span class="btn">LONG CAN LOG (NIGHT)</span>)</h2>
-<ol>
-  <li>Натисніть нижню кнопку <span class="btn">LONG CAN LOG (NIGHT)</span> (наприклад, на ніч).</li>
-  <li>Прилад писатиме лог <code>can_long_XX.log</code> безперервно, доки ви не натиснете червону кнопку <span class="btn">STOP LOG</span> (наприклад, зранку).</li>
-  <li>Після натискання <span class="btn">STOP LOG</span> на екрані з'явиться напис <strong>«ДЯКУЮ!»</strong>.</li>
-  <li>Усі три файли (<code>can_scan_XX.log</code>, <code>rs485_scan_XX.log</code>, <code>can_long_XX.log</code>) збережені на SD-карті. Можна вимикати прилад і від'єднувати кабелі.</li>
-</ol>
-
 <div class="footer">
-  Не виймайте SD-карту під час запису — дочекайтеся фінального екрану «ДЯКУЮ!».
+  Не виймайте SD-карту під час запису — дочекайтеся автоматичного повернення в головне меню очікування.
 </div>
 
 </body>

@@ -3,7 +3,7 @@
 
 RS485Sniffer Sniffer;
 
-const uint32_t RS485Sniffer::_baudRates[] = {9600, 19200, 115200}; // 9600 is standard Easun RS485
+const uint32_t RS485Sniffer::_baudRates[] = {9600, 19200, 115200}; // 9600 is standard Datouboss RS485
 const size_t RS485Sniffer::_baudRatesCount = sizeof(RS485Sniffer::_baudRates) / sizeof(RS485Sniffer::_baudRates[0]);
 
 uint16_t RS485Sniffer::calculateCRC(const uint8_t* buf, size_t len) {
@@ -48,7 +48,7 @@ void RS485Sniffer::sendBatteryResponse(uint8_t slaveAddr, uint8_t fc, uint16_t s
     txBuf[1] = fc;
     txBuf[2] = byteCount;
 
-    // Easun Modbus RTU telemetry mapping:
+    // Datouboss Modbus RTU telemetry mapping:
     // Reg 0: Voltage 52.50V (5250)
     // Reg 1: Current 0.0A (0)
     // Reg 2..16: 15/16 Cells voltages (3500 mV each)
@@ -188,13 +188,13 @@ void RS485Sniffer::parseFrame(const uint8_t* frame, size_t len, BatteryPack* pac
         inverterInfo.startRegister = startReg;
         inverterInfo.registerCount = regCount;
 
-        // Auto signature identification for Easun ecosystem
+        // Auto signature identification for Datouboss ecosystem
         if (addr == 0x01 && (startReg == 0x0000 || startReg == 0x0100)) {
-            inverterInfo.detectedSignature = "Easun Hybrid Inverter (BMS Master)";
+            inverterInfo.detectedSignature = "Datouboss Hybrid Inverter (BMS Master)";
         } else if (addr == 0x01 && startReg == 0x0200) {
-            inverterInfo.detectedSignature = "Easun Microinverter / M-Series";
+            inverterInfo.detectedSignature = "Datouboss Microinverter / M-Series";
         } else if (addr >= 0x01 && addr <= 0x10) {
-            inverterInfo.detectedSignature = "Easun Modbus Battery / Inverter";
+            inverterInfo.detectedSignature = "Datouboss Modbus Battery / Inverter";
         } else {
             inverterInfo.detectedSignature = "Modbus RTU Master";
         }
@@ -573,7 +573,7 @@ void RS485Sniffer::updateActiveMaster() {
 
     uint32_t now = millis();
 
-    // Poll Easun batteries 0x01..0x05 (up to 5 packs) at 0x1000 qty=16
+    // Poll Datouboss batteries 0x01..0x05 (up to 5 packs) at 0x1000 qty=16
     if (now - _lastTxMs >= 250) {
         uint8_t addr = 1 + (_pollSlaveIdx % 5);
         sendModbusQuery(addr, 0x03, 0x1000, 16);

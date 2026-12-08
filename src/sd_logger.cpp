@@ -32,7 +32,7 @@ bool SdLogger::toggleRawLog() {
 
             _rawLogFile = SD_MMC.open(_currentRawFileName, FILE_WRITE);
             if (_rawLogFile) {
-                _rawLogFile.printf("=== EASUN BMS SCANNER SESSION #%u STARTED ===\n", sessionNum);
+                _rawLogFile.printf("=== DATOUBOSS BMS SCANNER SESSION #%u STARTED ===\n", sessionNum);
                 _rawLogFile.println("Format: [Time_ms] [Baud] [Status] [Len] HEX_BYTES");
                 _rawLogFile.flush();
                 Serial.printf("[SD Logger] New session started: %s\n", _currentRawFileName);
@@ -40,7 +40,7 @@ bool SdLogger::toggleRawLog() {
         }
     } else {
         if (_rawLogFile) {
-            _rawLogFile.println("=== EASUN BMS SCANNER SESSION STOPPED ===");
+            _rawLogFile.println("=== DATOUBOSS BMS SCANNER SESSION STOPPED ===");
             _rawLogFile.flush();
             _rawLogFile.close();
             Serial.printf("[SD Logger] Session closed: %s (Total packets: %u)\n", _currentRawFileName, _rawPacketsLogged);
